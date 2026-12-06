@@ -27,11 +27,13 @@ client = Groq(api_key=GROQ_API_KEY)
 from utils.pdf_parser import extract_text_from_pdf
 
 # ------------------- LLM CALL -------------------
+# ------------------- LLM CALL -------------------
 def call_llm(prompt, text):
     response = client.chat.completions.create(
-        model="llama-3.1-8b-instant",
-        temperature=0,
-        top_p=0,
+        model="openai/gpt-oss-20b",
+        temperature=0.2,
+        top_p=0.9,
+        reasoning_effort="low",
         messages=[
             {"role": "system", "content": prompt},
             {"role": "user", "content": text}
